@@ -1,0 +1,58 @@
+<form [formGroup]="form" appPatientFormValidator (ngSubmit)="onSubmit()" novalidate>
+
+  <!-- Name -->
+  <label for="name">Name:</label>
+ <input
+  type="text"
+  class="form-control"
+  formControlName="name"
+  (input)="restrictName($event)"
+  placeholder="Enter your name" />
+
+  <div *ngIf="form.controls.name.touched && form.controls.name.invalid" class="text-danger">
+    <small *ngIf="form.controls.name.errors?.['required']">Name is required.</small>
+    <small *ngIf="form.controls.name.errors?.['minlength']">Name must be at least 3 characters.</small>
+    <small *ngIf="form.errors?.['invalidName']">Only letters and spaces are allowed.</small>
+  </div>
+
+  <!-- Email -->
+  <label for="email">Email:</label>
+  <input
+  type="email"
+  class="form-control"
+  formControlName="email"
+  (input)="restrictEmail($event)"
+  placeholder="Enter your email" />
+
+  <div *ngIf="form.controls.email.touched && form.controls.email.invalid" class="text-danger">
+    <small *ngIf="form.controls.email.errors?.['required']">Email is required.</small>
+    <small *ngIf="form.controls.email.errors?.['email']">Enter a valid email.</small>
+    <small *ngIf="form.errors?.['blacklistedEmail']">This email is blacklisted.</small>
+  </div>
+
+  <!-- Mobile -->
+  <label>Mobile:</label>
+  <input formControlName="mobile" type="text" />
+  <div *ngIf="form.controls.mobile.touched && form.errors?.['invalidMobile']" class="text-danger">
+    <small>Enter valid 10-digit mobile number.</small>
+  </div>
+
+  <!-- City -->
+  <label>City:</label>
+  <select formControlName="city">
+    <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+  </select>
+
+  <!-- Gender -->
+  <label>Gender:</label>
+  <label><input type="radio" formControlName="gender" value="male" /> Male</label>
+  <label><input type="radio" formControlName="gender" value="female" /> Female</label>
+
+  <!-- Age -->
+  <label>Age:</label>
+  <input type="number" formControlName="age" />
+
+  <!-- Submit -->
+  <button type="submit" [disabled]="form.invalid">Add Patient</button>
+
+</form>

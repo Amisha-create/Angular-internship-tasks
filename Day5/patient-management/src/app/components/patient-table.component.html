@@ -1,0 +1,67 @@
+
+<app-add-patient (patientAdded)="onAddPatient($event)"></app-add-patient>
+
+<!-- Filter Controls -->
+<div class="filters mat-elevation-z2">
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Search</mat-label>
+    <input matInput [(ngModel)]="filterValue" (ngModelChange)="applyFilters()" placeholder="Search Name" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>City</mat-label>
+    <mat-select [(ngModel)]="selectedCity" (selectionChange)="applyFilters()">
+      <mat-option value="">All</mat-option>
+      <mat-option *ngFor="let city of cities" [value]="city">{{ city }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-checkbox [(ngModel)]="showAgeAbove30" (change)="applyFilters()">Age > 30</mat-checkbox>
+</div>
+
+<!-- Table -->
+<table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 patient-table">
+  <!-- Columns -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+    <td mat-cell *matCellDef="let p">{{ p.name }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef>Email</th>
+    <td mat-cell *matCellDef="let p">{{ p.email }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="mobile">
+    <th mat-header-cell *matHeaderCellDef>Mobile</th>
+    <td mat-cell *matCellDef="let p">{{ p.mobile }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="city">
+    <th mat-header-cell *matHeaderCellDef>City</th>
+    <td mat-cell *matCellDef="let p">{{ p.city }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="gender">
+    <th mat-header-cell *matHeaderCellDef>Gender</th>
+    <td mat-cell *matCellDef="let p">{{ p.gender }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="age">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Age</th>
+    <td mat-cell *matCellDef="let p">{{ p.age }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let p">
+      <button mat-raised-button color="warn" (click)="deletePatient(p.email)">Delete</button>
+    </td>
+  </ng-container>
+
+  <!-- Header + Row -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+</table>
+
+<mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>

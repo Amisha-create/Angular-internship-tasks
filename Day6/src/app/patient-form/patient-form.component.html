@@ -1,0 +1,49 @@
+<!-- src/app/patient-form/patient-form.component.html -->
+
+<button (click)="fetchPatientFromApi()">Fetch Patient from API</button>
+
+<form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+  <!-- Your form fields stay same -->
+
+  <label>Patient Name</label>
+  <input type="text" formControlName="patient_name" />
+
+  <label>ABHA ID</label>
+  <input type="text" formControlName="abha_id" />
+
+  <label>Aadhar No</label>
+  <input type="text" formControlName="aadhar_no" />
+
+  <label>Gender</label>
+  <select formControlName="gender">
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+    <option value="other">Other</option>
+  </select>
+
+  <label>DOB</label>
+  <input type="date" formControlName="dob" />
+
+  <label>Marital Status</label>
+  <select formControlName="marital_status">
+    <option value="married">Married</option>
+    <option value="unmarried">Unmarried</option>
+  </select>
+
+  <label>Address</label>
+  <input type="text" formControlName="address" />
+
+  <label>City</label>
+  <input type="text" formControlName="city" />
+
+  <label>State</label>
+  <input type="text" formControlName="state" />
+
+  <label>Pincode</label>
+  <input type="text" formControlName="pincode" />
+
+  <label>Emergency Contact Name</label>
+  <input type="text" formControlName="emergency_contact_name" />
+
+  <button type="submit">Submit</button>
+</form>
